@@ -10,6 +10,25 @@ namespace SnakeGame
         static void Main(string[] args)
         {
             Console.CursorVisible = false;
+            // Ensure the console window and buffer are large enough to prevent scrolling,
+            // which can make borders appear "passable" on some terminals.
+            try
+            {
+                // Compute desired sizes: playfield width + sidebar, and playfield height
+                int desiredWidth = 40 /* playfield */ + 25 /* sidebar space */ + 2; // small padding
+                int desiredHeight = 20 /* playfield */ + 2; // small padding
+
+                // Increase buffer first, then window, to avoid ArgumentOutOfRange exceptions
+                if (Console.BufferWidth < desiredWidth) Console.BufferWidth = desiredWidth;
+                if (Console.BufferHeight < desiredHeight) Console.BufferHeight = desiredHeight;
+
+                if (Console.WindowWidth < desiredWidth) Console.WindowWidth = Math.Min(desiredWidth, Console.LargestWindowWidth);
+                if (Console.WindowHeight < desiredHeight) Console.WindowHeight = Math.Min(desiredHeight, Console.LargestWindowHeight);
+            }
+            catch
+            {
+                // Ignore sizing exceptions on unsupported environments
+            }
             var game = new SnakeGame();
             game.Run();
         }
@@ -30,6 +49,8 @@ namespace SnakeGame
         private bool gameOver = false;
         private Difficulty difficulty;
         private int speed;
+        // Track the last tail segment removed so we can clear it from the console
+        private Position? lastRemovedTail = null;
 
         public void Run()
         {
@@ -154,29 +175,59 @@ namespace SnakeGame
                 return;
             }
 
-            // Check collision with self
-            if (snake.Any(s => s.X == newHead.X && s.Y == newHead.Y))
+            // Determine if we will grow (eat food) this move
+            bool willGrow = (newHead.X == food.X && newHead.Y == food.Y);
+
+            // Check collision with self.
+            // Special case: moving into the current tail position is allowed only if we are NOT growing,
+            // because the tail will move away this tick.
+            var currentTail = snake.Last.Value;
+            bool hitsBody = snake.Any(s => s.X == newHead.X && s.Y == newHead.Y);
+            if (hitsBody)
             {
-                gameOver = true;
-                return;
+                bool isTailCell = (newHead.X == currentTail.X && newHead.Y == currentTail.Y);
+                if (!(isTailCell && !willGrow))
+                {
+                    gameOver = true;
+                    return;
+                }
             }
 
             snake.AddFirst(newHead);
 
             // Check if food is eaten
-            if (newHead.X == food.X && newHead.Y == food.Y)
+            if (willGrow)
             {
                 score += 10;
                 GenerateFood();
+                // We grew, so nothing to clear
+                lastRemovedTail = null;
             }
             else
             {
+                // Capture tail before removing for clearing on draw
+                var tail = snake.Last.Value;
                 snake.RemoveLast();
+                lastRemovedTail = tail;
             }
         }
 
         private void Draw()
         {
+            // Clear the last tail cell to prevent visual "stretching"
+            if (lastRemovedTail.HasValue)
+            {
+                var t = lastRemovedTail.Value;
+                // Extra guard: never erase border cells, even if a bug sets tail there
+                bool isBorder = (t.X <= 0 || t.X >= Width - 1 || t.Y <= 0 || t.Y >= Height - 1);
+                if (!isBorder)
+                {
+                    Console.SetCursorPosition(t.X, t.Y);
+                    Console.Write(' ');
+                }
+                lastRemovedTail = null;
+            }
+
             // Draw snake
             foreach (var segment in snake)
             {

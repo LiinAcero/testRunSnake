@@ -1,0 +1,15 @@
+/home/daniil/RiderProjects/testRun/testRun/bin/Debug/net10.0/testRun
+/home/daniil/RiderProjects/testRun/testRun/bin/Debug/net10.0/testRun.deps.json
+/home/daniil/RiderProjects/testRun/testRun/bin/Debug/net10.0/testRun.runtimeconfig.json
+/home/daniil/RiderProjects/testRun/testRun/bin/Debug/net10.0/testRun.dll
+/home/daniil/RiderProjects/testRun/testRun/bin/Debug/net10.0/testRun.pdb
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.GeneratedMSBuildEditorConfig.editorconfig
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.AssemblyInfoInputs.cache
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.AssemblyInfo.cs
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.csproj.CoreCompileInputs.cache
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.sourcelink.json
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.dll
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/refint/testRun.dll
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.pdb
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/testRun.genruntimeconfig.cache
+/home/daniil/RiderProjects/testRun/testRun/obj/Debug/net10.0/ref/testRun.dll
